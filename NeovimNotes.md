@@ -2960,13 +2960,14 @@ Tools can also be grouped together to form *Agents*, which are also accessed via
 
 Here are some of the built-in tools:
 
-- `@{cmd_runner}` - enables an LLM to execute commands on your machine, subject to your authorization.
 - `@{create_file}` - requires approval by default before running.
 - `@{delete_file}` - requires approval by default before running.
+- `@{edit_file}` - requires approval by default before running.
+- `@{overwrite_file}` - requires approval by default before running.
 - `@{get_changed_files}` - enables an LLM to use `git diff` to get changes to files in the current working directory.
+- `@{file_search}`- find files by glob pattern.
 - `@{grep_search}` - enables an LLM to search for text in the current working directory.
-- `@{file_search}`- enables an LLM to search for files in the current working directory.
-- `@{web_search}` - Uses DuckDuckGo.
+- `@{web_search}` - search the web (currently DuckDuckGo but can be configured).
 
 Built-in tool groups:
 
