@@ -2017,7 +2017,15 @@ stack install hlint
 
 **Setup:**
 
-1. Make sure your `setting.json` has this setting: `"haskell.manageHLS": "GHCup"`
+1. Make sure your `setting.json` has these settings[^env]:
+
+    ```json
+    {
+        "haskell.serverExecutablePath": "${GHCUP_INSTALL_BASE_PREFIX}ghcup\\bin\\haskell-language-server-wrapper.exe",
+    }
+    ```
+
+[^env]: Use absolute path. Using `${env:GHCUP_INSTALL_BASE_PREFIX}` doesn't work 😦
 
 1. Install one of the formatters below:
 
