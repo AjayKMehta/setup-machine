@@ -3215,7 +3215,7 @@ n    | Populate quickfix list with hunks    | `<leader>gq`
 
 #### DiffBandit
 
-[DiffBandit](https://github.com/CoreyKaylor/diffbandit.nvim) is a modern diff viewer built to replicate the **JetBrains / Beyond Compare** side-by-side comparison model.
+[DiffBandit](https://github.com/CoreyKaylor/diffbandit.nvim) is a modern diff viewer built to replicate the **JetBrains / Beyond Compare** side-by-side comparison model. Press `g?` in any DiffBandit window to open a floating list of that window's keys.
 
 ### Coding
 
@@ -3510,13 +3510,19 @@ Enables VS-Code style commenting including block comments, comment textobjects.
 
 This plugin creates two custom textobjects: `a/` (outer comment) and `i/` (inner comment).
 
-  Action                 | Keymap
-  -----------------------|--------
-  Uncomment (auto)       | `g/u`  
-  Add comment line below | `g/o`  
-  Add comment line above | `g/O`  
-  Append comment at EOL  | `g/A`
-  Invert comment         | `g/I`
+ Action                       | Keymap
+ -----------------------------|-----------------
+ Uncomment (auto)             | `g/u`
+ Add comment line below       | `g/o`
+ Add comment line above       | `g/O`
+ Append comment at EOL        | `g/A`
+ Invert comment               | `g/I`
+ Block comment + motion       | `gb` + `<motion>`
+ Block comment current line   | `gbc`
+ Paste as comment above       | `gcP`
+ Paste as comment below       | `gcp`
+ Paste as block comment above | `gbP`
+ Paste as block comment below | `gbp`
 
 #### [marks.nvim](https://github.com/chentoast/marks.nvim)
 
@@ -4033,7 +4039,7 @@ Toggle the current window between source and render mode in place               
 Open a split showing source and rendered Markdown (honors `:vert`, `:tab`, `:topleft`, `:botright`) | `:MdRender split`
 Auto-toggle source/render based on Insert mode (per buffer)                                         | `:MdRender auto [on\|off\|toggle]`
 Scale headings via the Kitty text sizing protocol (on by default)                                   | `:MdRender textsize [on\|off\|toggle]`
-Pager mode — full-screen, no chrome, q to quit Neovim                                               | `:MdRender pager`
+Pager mode - full-screen, no chrome, q to quit Neovim                                               | `:MdRender pager`
 Show a demo window with all supported Markdown notations                                            | `:MdRender demo`
 
 ### LaTeX
