@@ -1642,7 +1642,7 @@ curl -sSL https://bit.ly/install-xq | sudo bash
 
 # Installs as fdfind
 sudo apt install age
-sudo apt install shellcheck
+stack update && stack install ShellCheck
 sudo apt install cmake
 sudo apt install clang-format
 
