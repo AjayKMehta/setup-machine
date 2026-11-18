@@ -1093,9 +1093,9 @@ Location: `~/.agents/skills/`.
 ## Python
 
 - To use [UTF-8 mode on Windows](https://dev.to/methane/python-use-utf-8-mode-on-windows-212i), set environment variable `$PYTHONUTF8` to 1.
-- To prevent installing using base python, set `$PIP_REQUIRE_VIRTUALENV` to `true`[^1].
+- To prevent installing using base python, set `$PIP_REQUIRE_VIRTUALENV` to `true`[^pip].
 
-[^1]: See <https://daniel.feldroy.com/posts/til-2023-12-forcing-pip-to-use-virtualenv> for details.
+[^pip]: See <https://daniel.feldroy.com/posts/til-2023-12-forcing-pip-to-use-virtualenv> for details.
 
 - To resolve error **`URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:997)>`**, install <https://letsencrypt.org/certs/lets-encrypt-r3.der> ([source](https://github.com/thonny/thonny/issues/1986#issuecomment-934771923)).
 
@@ -1800,9 +1800,9 @@ See [miktex_packages.txt](./miktex_packages.txt) for list of packages to install
 
 ### Regular installation steps
 
-- If you wish to specify the installation root directory for **ghcup**, you can set `$GHCUP_INSTALL_BASE_PREFIX`[^2] (user-level environment variable). If not set, you can pass install directory choice to the install script or the script will prompt you if it doesn't find a drive with > 5 GB free space to install on.
+- If you wish to specify the installation root directory for **ghcup**, you can set `$GHCUP_INSTALL_BASE_PREFIX`[^ghcup] (user-level environment variable). If not set, you can pass install directory choice to the install script or the script will prompt you if it doesn't find a drive with > 5 GB free space to install on.
 
-[^2]: Whichever value you use will be set by the script as `$GHCUP_INSTALL_BASE_PREFIX`.
+[^ghcup]: Whichever value you use will be set by the script as `$GHCUP_INSTALL_BASE_PREFIX`.
 
 - Download install script:
 
@@ -1852,7 +1852,7 @@ This section is based on the following links:
 
 - Download **ghcup** binary from <https://github.com/haskell/ghcup-hs/releases>, e.g. latest version as of the time, this was written is 1.2.0, so download <https://github.com/haskell/ghcup-hs/releases/download/v0.1.20.0/x86_64-mingw64-ghcup-0.1.20.0.exe>.
 - Rename binary to `ghcup.exe` and copy to `D:\Apps\ghcup\bin`.
-- Create config file in `D:\Apps\ghcup\bin`[^3]: `ghcup config init`.
+- Create config file in `D:\Apps\ghcup\bin`[^gc]: `ghcup config init`.
 - If your metadata is stale, then you can update your config to point to a recent metadata yaml:
 
     ```powershell
@@ -1861,7 +1861,7 @@ This section is based on the following links:
 
 - Upgrade version: `ghcup upgrade`.
 
-[^3]: The online documentation says location is `~/.ghcup/config.yaml` which is not the case.
+[^gc]: The online documentation says location is `~/.ghcup/config.yaml` which is not the case.
 
 #### msys2
 
@@ -1915,7 +1915,7 @@ This section is based on the following links:
 
 #### stack
 
-- Edit [Stack's global configuration file](https://docs.haskellstack.org/en/stable/stack_root/#configyaml) which should be located at `${STACK_ROOT}\config.yaml`, e.g. `D:/sr/config.yaml`[^4] [^5]:
+- Edit [Stack's global configuration file](https://docs.haskellstack.org/en/stable/stack_root/#configyaml) which should be located at `${STACK_ROOT}\config.yaml`, e.g. `D:/sr/config.yaml`[^download-warn] [^conf-dot]:
 
     ```yaml
     # The target directory for stack build --copy-bins and stack install.
@@ -1935,9 +1935,9 @@ This section is based on the following links:
       - 'D:\msys64\mingw64\lib'
     ```
 
-[^4]: If you execute a `stack` command before your config file is set up correctly, it will attempt to download GHC, msys2 which is not what we want :astonished:
+[^download-warn]: If you execute a `stack` command before your config file is set up correctly, it will attempt to download GHC, msys2 which is not what we want :astonished:
 
-[^5]: To add the config file to my dotfiles repo, I created it at the following location: `~/.stack/config.yaml` and then created a symlink to it in `$STACK_ROOT`.
+[^conf-dot]: To add the config file to my dotfiles repo, I created it at the following location: `~/.stack/config.yaml` and then created a symlink to it in `$STACK_ROOT`.
 
 - Run `ghcup install stack latest`.
 - Make sure that the value of `local-bin-path` (if not set, value is `~\AppData\Roaming\local\bin`) is in `$PATH` as that is where `stack install` installs generated binaries ([source](https://docs.haskellstack.org/en/stable/GUIDE/#the-stack-install-command-and-copy-bins-option)).
@@ -1964,9 +1964,9 @@ Checks:
     ```
 
 > [!IMPORTANT]
-> Do not use `stack runghc` with a local package. Use `stack exec` instead.[^6]
+> Do not use `stack runghc` with a local package. Use `stack exec` instead.[^stack-exec]
 
-[^6]: <https://www.reddit.com/r/haskell/comments/a6st8j/comment/ebyyb8n/>.
+[^stack-exec]: <https://www.reddit.com/r/haskell/comments/a6st8j/comment/ebyyb8n/>.
 
 #### Haskell Language Server
 
