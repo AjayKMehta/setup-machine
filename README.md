@@ -225,10 +225,6 @@ You may wish to customize the settings for the CLI app, e.g. change location whe
 
 See [here](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse?tabs=powershell#install-openssh-for-windows).
 
-~~- Install: `winget install Microsoft.OpenSSH.Beta`~~
-
-~~- Add install folder (C:\Program Files\OpenSSH) to $Path.~~
-
 ## gopass
 
 [gopass](https://github.com/gopasspw/gopass) is a password manager.
