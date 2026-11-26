@@ -1093,6 +1093,10 @@ To resolve this, I drew inspiration from [here](https://askubuntu.com/questions/
 sudo ln -s $(which gh) /usr/local/bin/gh
 ```
 
+### [Sandbox dependencies](https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_install-missing-sandbox-dependencies)
+
+Install: `sudo apt-get install bubblewrap slirp4netns util-linux iptables`.
+
 ## wsl apps
 
 - [wslu](https://wslutiliti.es/wslu/) is a collection of utilities for WSL.
