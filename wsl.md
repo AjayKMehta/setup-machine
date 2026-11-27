@@ -1667,7 +1667,7 @@ sudo apt install plocate
 sudo apt install duf
 
 # D2
-curl -fsSL https://d2lang.com/install.sh | sh -s -- 
+mise use -g d2@latest
 
 sudo apt install golang-docker-credential-helpers
 
