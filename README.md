@@ -87,8 +87,11 @@
     - [Open WebUI](#open-webui)
     - [HuggingFace Model Downloader](#huggingface-model-downloader)
     - [RAG Crawler](#rag-crawler)
-      - [Skills](#skills)
+    - [Skills](#skills)
+    - [OpenCode Power Pack](#opencode-power-pack)
     - [OpenCode](#opencode)
+      - [Plugins](#plugins-1)
+        - [magic-context](#magic-context)
   - [Python](#python)
     - [Build Tools](#build-tools)
     - [uv](#uv)
@@ -230,6 +233,8 @@ See [here](https://learn.microsoft.com/en-us/windows-server/administration/opens
 [gopass](https://github.com/gopasspw/gopass) is a password manager.
 
 Install: `winget install gopass.gopass`.
+
+> :bulb: Manually add install path to `$PATH` if using a version older than 1.17.4.
 
 See this [cheatsheet](https://woile.github.io/gopass-cheat-sheet/).
 
@@ -1068,13 +1073,21 @@ Crawl a website to generate knowledge file for RAG.
 
 Install: `npm i -g rag-crawler`
 
-#### Skills
+### Skills
 
 Install: `npx skills add yoanbernabeu/grepai-skills -g`.
 
 Check for updates: `npx skills check -g`.
 
 Location: `~/.agents/skills/`.
+
+### OpenCode Power Pack
+
+[OpenCode Power Pack](https://skills.waybarrios.com/) provides many useful skills.
+
+Install: `npm install --global @waybarrios/opencode-power-pack`
+
+List available skills: `opencode-power-pack list`.
 
 ### OpenCode
 
@@ -1085,6 +1098,14 @@ Location: `~/.agents/skills/`.
 - To add [SupoerPowers](https://github.com/obra/superpowers) as a plugin, see [here](https://github.com/obra/superpowers/blob/main/docs/README.opencode.md).
 
 - Create API Key: go to <https://opencode.ai/console>.
+
+#### Plugins
+
+##### [magic-context](https://github.com/cortexkit/magic-context)
+
+Quick start: `npx @cortexkit/magic-context@latest setup`.
+
+Refer to [README](https://github.com/cortexkit/magic-context/blob/master/README.md) for the list of tools and commands this provides.
 
 ## Python
 
