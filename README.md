@@ -88,6 +88,7 @@
     - [HuggingFace Model Downloader](#huggingface-model-downloader)
     - [RAG Crawler](#rag-crawler)
     - [Skills](#skills)
+    - [Plannotator](#plannotator)
     - [OpenCode Power Pack](#opencode-power-pack)
     - [OpenCode](#opencode)
       - [Plugins](#plugins-1)
@@ -1081,6 +1082,19 @@ Check for updates: `npx skills check -g`.
 
 Location: `~/.agents/skills/`.
 
+### Plannotator
+
+[Docs](https://docs.plannotator.ai/)
+
+Install: `irm <https://plannotator.ai/install.ps1> | iex`.
+Update: `plannotator.exe update`
+
+It comes with core skills: `plannotator-review`, `plannotator-annotate`, and `plannotator-last`.
+
+Annotate plan: `plannotator annotate plan.md --gate`. This opens the plan in your browser where you can annotate, comment and ask for feedback.
+
+You can also install extra skills if you want: `npx skills add backnotprop/plannotator/apps/skills/extra --global`.
+
 ### OpenCode Power Pack
 
 [OpenCode Power Pack](https://skills.waybarrios.com/) provides many useful skills.
@@ -1095,9 +1109,19 @@ List available skills: `opencode-power-pack list`.
 
 - Install: `npm install -g @opencode/cli@latest`.
 
+- Connect an integration: `opencode auth login`.
+
 - To add [SupoerPowers](https://github.com/obra/superpowers) as a plugin, see [here](https://github.com/obra/superpowers/blob/main/docs/README.opencode.md).
 
 - Create API Key: go to <https://opencode.ai/console>.
+
+- Resume last session: `opencode --continue`.
+
+- Update plugins: `opencode plugin update`.
+
+- List available models: `opencode models`.
+
+- Create `AGENTS.md`: `/init` in **Plan** mode.
 
 #### Plugins
 
