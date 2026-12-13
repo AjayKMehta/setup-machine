@@ -156,7 +156,6 @@
       - [nvim-tree](#nvim-tree)
       - [Telescope](#telescope)
       - [log-highlight](#log-highlight)
-      - [vim-tmux-navigator](#vim-tmux-navigator)
       - [nvim-highlight-colors](#nvim-highlight-colors)
       - [quicker](#quicker)
       - [screenkey](#screenkey)
@@ -2560,24 +2559,6 @@ To resume previous search: `<leader>rs`.
 #### [log-highlight](https://github.com/fei6409/log-highlight.nvim)
 
 This adds syntx highlighting to log files.
-
-#### vim-tmux-navigator
-
-[This plugin](https://github.com/christoomey/vim-tmux-navigator) provides seamless navigation between tmux panes and vim splits.
-
-  Action         | Keymap/command
- ----------------|---------------------------------
-  Left           | <kbd>Ctrl</kbd> + <kbd>h</kbd>  
-  Right          | <kbd>Ctrl</kbd> + <kbd>l</kbd>  
-  Up             | <kbd>Ctrl</kbd> + <kbd>k</kbd>  
-  Down           | <kbd>Ctrl</kbd> + <kbd>j</kbd>  
-  Go to previous | <kbd>Ctrl</kbd> + <kbd>\\</kbd>
-
-You also need to setup the same mappings in your `.tmux.conf`. The easiest way to do is add this to the file:
-
-```bash
-set -g @plugin 'christoomey/vim-tmux-navigator'
-```
 
 #### nvim-highlight-colors
 
