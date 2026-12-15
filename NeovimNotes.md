@@ -30,9 +30,11 @@
       - [Executing commands on folds](#executing-commands-on-folds)
     - [Quickfix list](#quickfix-list)
     - [Location list](#location-list)
+    - [Attaching and detaching](#attaching-and-detaching)
     - [Highlight groups](#highlight-groups)
     - [Recover from a crash](#recover-from-a-crash)
     - [Executing external commands](#executing-external-commands)
+    - [Logging](#logging)
   - [LSP](#lsp)
     - [Completion](#completion)
   - [Modes](#modes)
@@ -49,6 +51,7 @@
       - [Ranges](#ranges)
       - [Motion, editing](#motion-editing)
       - [History](#history)
+    - [Interactive Ex-mode](#interactive-ex-mode)
   - [Search](#search)
     - [Magic](#magic)
     - [Patterns](#patterns)
@@ -118,6 +121,8 @@
     - [Editing line filtered by pattern](#editing-line-filtered-by-pattern)
     - [Exiting insert mode](#exiting-insert-mode)
   - [Completion (built-in)](#completion-built-in)
+  - [Multicursors](#multicursors)
+    - [Usage](#usage-1)
   - [Recipes + FAQ](#recipes--faq)
     - [Enter Special characters](#enter-special-characters)
     - [Reverse line order](#reverse-line-order)
@@ -215,8 +220,6 @@
         - [Default pairs](#default-pairs)
         - [Aliases](#aliases)
         - [Cursor](#cursor)
-      - [multicursors](#multicursors)
-        - [Extend mode](#extend-mode)
       - [flash](#flash)
       - [grug-far](#grug-far)
       - [undo-glow.nvim](#undo-glownvim)
@@ -342,24 +345,25 @@ A window is a viewport onto a buffer. Different windows correspond to one or mor
 > [!TIP]
 > Multiple windows displaying different parts of the same buffer is useful for comparing two sections of a file side by side.
 
-  Action                                   | Keymap/command
- ------------------------------------------|------------------------------------------------------------
-  New window                               | `:new`
-  New vertical window                      | `:vertical new`
-  Split[^split]                            | `:sp[lit]` OR <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>s</kbd>
-  Vertical split[^vsplit]                  | `:vsp` OR <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>v</kbd>
-  Switch window                            | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>w</kbd>
-  Close window                             | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>q</kbd> OR `:close`
-  Close other windows                      | `:only`
-  Close floating window                    | `:fclose`
-  Swap window with next                    | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>x</kbd>
-  Split horizontally and edit a new file   | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>n</kbd>
-  Resize windows to fit with the same size | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>=</kbd>
-  Decrease window height                   | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>-</kbd>
-  Increase window height                   | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>+</kbd>
-  Maximize >window height                  | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>_</kbd>
-  Decrease window width                    | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd><</kbd>
-  Increase window width                    | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>></kbd>
+ Action                                   | Keymap/command
+ -----------------------------------------|------------------------------------------------------------
+ New window                               | `:new`
+ New vertical window                      | `:vertical new`
+ Split[^split]                            | `:sp[lit]` OR <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>s</kbd>
+ Vertical split[^vsplit]                  | `:vsp` OR <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>v</kbd>
+ Switch window                            | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>w</kbd>
+ Close window                             | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>q</kbd> OR `:close`
+ Close other windows                      | `:only`
+ Close floating window                    | `:fclose`
+ Swap window with next                    | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>x</kbd>
+ Split horizontally and edit a new file   | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>n</kbd>
+ Resize windows to fit with the same size | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>=</kbd>
+ Decrease window height                   | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>-</kbd>
+ Increase window height                   | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>+</kbd>
+ Maximize >window height                  | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>_</kbd>
+ Decrease window width                    | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd><</kbd>
+ Increase window width                    | <kbd>Ctrl</kbd> + <kbd>w</kbd>, <kbd>></kbd>
+ Prevent window from being closed         | `:set winpinned`
 
 > [!TIP]
 > All the commands to change window height or width take a `count`, e.g. `4<C-w>+` increase windows's height by 4 lines while `10<C-w><` decreases window's width by 10 columns.
@@ -407,7 +411,8 @@ Examples: `:tab vsplit`, `:tab help`.
 ## General Neovim info
 
 Get current directory: `:pwd`.
-You can change current directory for everything, current window or tab: `cd`/`lcd`/`tcd`.
+You can change current directory for everything, current window, buffer or tab: `cd`/`lcd`/`bcd`/`tcd`.
+To unset current directory for a particular scope, append `!` at end, e.g. `:tcd!`.
 
 Open terminal: `:terminal` (OR `:ToggleTerm` if [Toggleterm](#toggleterm) is installed). To navigate between shell prompts, use `[[` and `]]`.
 
@@ -435,6 +440,7 @@ Quit and save all: `:wqa`.
 Save and close: `ZZ`
 Close without saving: `ZQ`
 Restart: `:restart` or `ZR`.
+Restart without restore: `:restart!`.
 
 Append to file: `:w >> <file>`.
 
@@ -873,6 +879,12 @@ A location list is similar to a quickfix list, except that it is local to a wind
  Move to last entry        | `]L`
  Move to first entry       | `[L`
 
+### Attaching and detaching
+
+Use `:connect` to Neovim instance.
+
+Use `:detach!` to mark current UI as detachable. Nvim will continue running if the UI disconnects unexpectedly (e.g. accidentally close terminal, ssh connection is lost, etc.).
+
 ### Highlight groups
 
 Highlight Groups contain a variety of display properties. These properties include the hex codes/names for the foreground & background color, as well as whether the text should be bold, etc.
@@ -911,6 +923,10 @@ See [here](https://neovim.io/doc/user/usr_11.html#usr_11.txt) for more details.
 [Advanced example](https://stackoverflow.com/a/51091200/781045):
 
 Find all lines containing `print` and save to new buffer: `:vnew | 0r!grep print #`.
+
+### Logging
+
+`:log` lists Neovim logs. You can use `vim.log` API (new in 0.13) for logging.
 
 ## LSP
 
@@ -993,7 +1009,7 @@ Use `V` to select the current line. This can be extended with motion or count, e
 
 Use `o` to move the cursor to the diagonally opposite corner of the visual selection.
 
-`Q` and `@` in Visual mode will execute the last recorded/executed macro for all visually selected lines.
+`@` in Visual mode will execute the last recorded/executed macro for all visually selected lines.
 
 #### Treesitter Incremental Selection
 
@@ -1157,6 +1173,17 @@ View history of commands: `:history`.
 <kbd>Ctrl</kbd> + <kbd>f</kbd> opens appropriate history window.
 
 Press <kbd>Enter</kbd> to select entry from history window.
+
+### Interactive Ex-mode
+
+This is new in 0.13. Enter with `:exmode` or `1q:`. It is like a cmdline REPL.
+
+Type ex-commands in **Insert** mode. When in **Normal** mode, run by pressing <kbd>Enter</kbd>.
+[mode()](https://neovim.io/doc/user/vimfn/#mode\(\)) returns "n" or "i".
+
+```bash
+!which fzf
+```
 
 ## Search
 
@@ -1969,6 +1996,7 @@ Some examples of using motions for editing:
 ### Text object selection
 
 `a` is for around (includes delimiters) and `i` is for inner (excludes delimiters).
+New in nvim 0.13: `al` selects all lines while `il` selects inner line (current line without starting and ending spaces).
 
 All text objects work with operators like:
 
@@ -2094,6 +2122,26 @@ These keymaps work in INSERT mode. See `:help ins-completion` for more informati
 5. Press `<C-X><C-]>` to insert tags.
 6. Press `<C-X><C-D>` to insert definitions or macros.
 7. Press `<C-X><C-V>` to insert command-line entries.
+
+## [Multicursors](https://neovim.io/doc/user/repeat/#_multiple-cursors-%f0%9f%90%99)
+
+- Press `Q` to add multicursor at current position. Use `[count]` to force (un)placement instead of toggling: `1Q` adds, `2Q` removes.
+- Use `zq{motion}` to place a cursor at `{motion}`,
+- Use `<C-l>` to clear cursors.
+- Press `q =` to toggle follow mode. When on, every cursor-relative motion you execute is replayed at every cursor position simultaneously
+- Press `gQ` to restore cleared cursors.
+- Use `[C` (`]C`) to go to previous (next) multicursor.
+- Use `:marks nvim.multicursor` to get a list of multicursors.
+
+### Usage
+
+Place cursor on every pattern match: `:g/<pattern>/normal! nQ`.
+Place cursor at each quickfix item: `:cdo normal! Q`.
+Place cursor at every match of current word: `zq*`
+
+Practical Workflow: `zq` + Follow Mode + Text Objects
+
+For example, `zq*` + `q=` (follow mode) + `cw` to edit all words matching current one.
 
 ## Recipes + FAQ
 
@@ -3663,51 +3711,6 @@ aliases = {
 
 By default (`move_cursor = "begin"`), the cursor will move to the beginning of the action but you can change this so that the absolute position remains the same (`move_cursor = false`) or position relative to current character remains same (`move_cursor = "sticky"`).
 
-#### multicursors
-
-With [this plugin](https://github.com/smoka7/multicursors.nvim), you can edit and execute commands on multiple selections all at once!
-
-The plugin provides the following commands:
-
-  Command           | Description
- -------------------|----------------------------------------------------------------------------------------------------------------
-  `MCstart`         | Select the word under the cursor and start listening for the actions. In visual mode, it acts like `MCvisual`.
-  `MCvisual`        | Select the last visual mode selection and start listening for the actions.
-  `MCpattern`       | Prompts for a pattern and selects every match in the buffer.
-  `MCvisualPattern` | Prompts for a pattern and selects every match in the visual selection.
-  `MCunderCursor`   | Select the char under the cursor and start listening for the actions.
-  `MCclear`         | Clears all the selections.
-
-Use one of the above commands to enter **Multicursor** mode. This mode will allow you to edit or execute commands on multiple selections at once.
-
-When it is activated, you should see a listing of commands to the right of the window as well as a visual indication in the status line.
-
-To exit this mode, press <kbd>Esc</kbd>.
-
-Let's show how to use this plugin for the case where you want to capitalize instances of `local` in your buffer and your cursor is on one of the instances:
-
-1. `:MCStart` or `<leader>ms` in normal mode (`ms` in visual mode) will activate multi-cursor mode.
-2. To select all instances, press `<C-a>`. If you want to select only a few instances, you can instead traverse instances via `n` (next match), `N` (previous match), `q` (skip current selection and find next), `Q` (skip current selection and find previous) -- all these mappings accept a `[count]`!
-3. Press `gU` to capitalize.
-4. Finally <kbd>Esc</kbd> to exit multicursor mode.
-
-> [!TIP]
-> We could have used `:MCpattern` instead to find all instances.
-
-Prepend word in front of selected lines:
-
-1. `:MCStart` or `<leader>ms` in normal mode (`ms` in visual mode) will activate multi-cursor mode.
-2. If you are not at beginning of word, press `b`.
-3. To select lines below (above), use `j` (`k`).
-4. Enter MC Insert mode: `i`.
-5. Type word to prepend.
-6. Press <kbd>Esc</kbd> to exit MC Insert mode.
-7. Finally press <kbd>Esc</kbd> again to exit multicursor mode.
-
-##### Extend mode
-
-Once you enter the Extend mode, you can expand or shrink your selections using Vim motions or Treesitter nodes. At first, the left side of the selections stays put, and selections get extended from the right side. But you can change which side of selections stay put by pressing `o`.
-
 #### flash
 
 [This plugin](<https://github.com/folke/flash.nvim>) lets you search and navigate using labels + Treesitter integration.
@@ -3817,8 +3820,8 @@ Syntax aware text-objects, select, move, swap, and peek support.
   Select inner part of a parameter/argument         | `via`
   Select outer part of a conditional                | `vai`
   Select inner part of a conditional                | `vii`
-  Select outer part of a loop                       | `val`
-  Select inner part of a loop                       | `vil`
+  Select outer part of a loop                       | `va}`
+  Select inner part of a loop                       | `vi}`
   Select outer part of a function call              | `vaf`
   Select inner part of a function call              | `vif`
   Select outer part of a method/function definition | `vaM`
@@ -3853,7 +3856,7 @@ An example: `]f` will navigate to **start** (`f` is lower case) of **next** (`]`
  ------------------------------|--------
   Next function call end       | `]F`
   Next method/function def end | `]M`
-  Next class end               | `]C`
+  Next class end               | `]/`
   Next conditional end         | `]I`
   Next loop end                | `]}`
 
@@ -3873,7 +3876,7 @@ An example: `]f` will navigate to **start** (`f` is lower case) of **next** (`]`
  ----------------------------------|--------
   Previous function call end       | `[F`
   Previous method/function def end | `[M`
-  Previous class end               | `[C`
+  Previous class end               | `[/`
   Previous conditional end         | `[I`
   Previous loop end                | `[}`
 
