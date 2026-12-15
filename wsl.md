@@ -99,6 +99,14 @@ Install `tcpdump` in WSL and then install [Windows Performance Recorder](https:/
 
 Follow [instructions here](https://github.com/microsoft/WSL/blob/master/CONTRIBUTING.md#collect-wsl-logs-for-networking-issues).
 
+### Restart user manager service
+
+Run:
+
+```bash
+sudo systemctl restart user@$(id -u).service
+```
+
 ### Fix wl-copy issue
 
 After upgrading Ubuntu to 24.04, you may start to get an error message when using `wl-copy`, e.g. when yanking text in Neovim. To fix it, follow the instructions [here](https://github.com/microsoft/WSL/issues/11261#issuecomment-2233443300).
