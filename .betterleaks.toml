@@ -1,17 +1,17 @@
 title = "Betterleaks"
 
-# betterleaksMinVersion indicates the minimum betterleaks version required.
 # If the running version is older, a warning will be logged.
-betterleaksMinVersion = "1.6.0"
+minVersion = "2.0.0"
 
 prefilter = '''
-filter.matchesAny(get(attributes, "path", ""), [
-r"""(?:^|/)\.env$""",
-r"""(?:^|/)\..*cache$""",
-r"""(?:^|/).*img$""",
-r"""(?:^|/).*_files$""",
+matchesAny(attributes["path"], [
+  `(?:^|/)\.env$`,
+  `^artifacts(?:/.*)?$`,
+  `(?:^|/).*cache(?:/.*)?$`,
+  `(?:^|/).*img(?:/.*)?$`,
+  `(?:^|/).*_files(?:/.*)?$`
 ])
 '''
 
 [extend]
-    useDefault = true
+useDefault = true
