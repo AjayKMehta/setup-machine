@@ -1727,8 +1727,10 @@ All these commands put you in insert mode.
   Insert at beginning of line                                       | `gI`
   Insert at beginning of line before the first non-blank characters | <kbd>Shift</kbd> + <kbd>i</kbd>
   Append at end of line                                             | <kbd>Shift</kbd> + <kbd>a</kbd>
-  Insert new line after line                                        | <kbd>o</kbd>
-  Insert new line before current line                               | <kbd>Shift</kbd> + <kbd>o</kbd>
+  Insert new line after line and enter INSERT mode                  | <kbd>o</kbd>
+  Insert new line before current line and enter INSERT mode         | <kbd>Shift</kbd> + <kbd>o</kbd>
+  Insert new line after line                                        | `]<Space>`
+  Insert new line before current line                               | `[<Space>`
 
 `gi` puts you into Insert mode at the last place you made a change.
 Use `g;` and `g,` to navigate history of insertions.

@@ -1121,6 +1121,8 @@ List available skills: `opencode-power-pack list`.
 
 - List available models: `opencode models`.
 
+- List MCP servers: `opencode mcp list`.
+
 - Create `AGENTS.md`: `/init` in **Plan** mode.
 
 #### Plugins
