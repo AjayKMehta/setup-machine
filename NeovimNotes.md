@@ -37,6 +37,7 @@
     - [Recover from a crash](#recover-from-a-crash)
     - [Executing external commands](#executing-external-commands)
     - [Logging](#logging)
+    - [Messages](#messages)
   - [LSP](#lsp)
     - [Completion](#completion)
   - [Modes](#modes)
@@ -284,7 +285,7 @@ A buffer is essentially the in-memory representation of a file.
   New buffer                | `:enew`
   Edit `file` in new buffer | `:edit <file>`
   List buffers              | `:buffers` OR `:ls` OR `<leader>sB`
-  Go to next buffer         | `:bnext` OR `:bn` OR <kbd>Tab</kbd>
+  Go to next buffer         | `:bnext` OR `:bn`
   Go to previous buffer     | `:bprevious` OR `:bp` OR <kbd>Shift</kbd> + <kbd>Tab</kbd> OR <kbd>Ctrl</kbd> + <kbd>6</kbd>
   Get filetype              | `:echo &filetype` OR `:set ft?`
   Go to first buffer        | `:bfirst`
@@ -930,6 +931,12 @@ Find all lines containing `print` and save to new buffer: `:vnew | 0r!grep print
 
 `:log` lists Neovim logs. You can use `vim.log` API (new in 0.13) for logging.
 
+### [Messages](https://neovim.io/doc/user/message/)
+
+View previous messages: `:messages`.
+
+`g<` shows last command output or with ui2, it shows recent messages in the pager.
+
 ## LSP
 
 Install LSP (requires `mason.nvim`): `:MasonInstall bash-language-server`
@@ -1015,7 +1022,7 @@ Use `o` to move the cursor to the diagonally opposite corner of the visual selec
 
 #### Treesitter Incremental Selection
 
-Starting with Neovim 0.12, you can select Treesitter nodes using keymaps:
+Starting with Neovim 0.12, you can select Treesitter nodes (in visual mode) using keymaps:
 
  Action                               | Keymap/command
  -------------------------------------|----------------
@@ -1023,6 +1030,8 @@ Starting with Neovim 0.12, you can select Treesitter nodes using keymaps:
  Select previous or first child node. | `in`
  Select next node.                    | `]n`
  Select previous node.                | `[n`
+ Expands selection to next node.      | `]N`
+ Expands selection to previous node.  | `[N`
 
 These support `count`, e.g. `3]n`.
 
@@ -3248,7 +3257,15 @@ n    | Populate quickfix list with hunks    | `<leader>gq`
 
 #### DiffBandit
 
-[DiffBandit](https://github.com/CoreyKaylor/diffbandit.nvim) is a modern diff viewer built to replicate the **JetBrains / Beyond Compare** side-by-side comparison model. Press `g?` in any DiffBandit window to open a floating list of that window's keys.
+[DiffBandit](https://github.com/CoreyKaylor/diffbandit.nvim) is a *feature-rich*, modern diff viewer built to replicate the **JetBrains / Beyond Compare** side-by-side comparison model. Press `g?` in any DiffBandit window to open a floating list of that window's keys.
+
+Launch git workflow menu: `:DiffBandit`.
+
+Diff 2 files: `:DiffBandit <file1> <file2>`.
+Close: `:DiffBandit close`.
+
+Fold unchanged lines: `gzf` OR `:DiffBandit fold`
+Toggle moved-block detection: `gzm` OR `:DiffBandit move`.
 
 ### Coding
 
@@ -4072,8 +4089,11 @@ vim.g.vimtex_view_general_viewer = "zathura"
   View log                        | `<LocalLeader>lq` OR `:VimtexLog`
   View TOC                        | `<LocalLeader>lt`
   Forward search                  | `<LocalLeader>lv`
+  Toggle live preview[^preview]   | `<localleader>lp`
 
 [^imaps]: Only visible if `vim.g.vimtex_imaps_enabled=1`.
+
+[^preview]: Only visible if `vim.g.vimtex_preview_enabled=1` (defaults to 1 for Neovim 0.13+). This requires a terminal that supports the kitty graphics protocol, e.g. kitty, Ghostty, or WezTerm.
 
  `:VimtexInfo` shows information about the project including packages used.
 
