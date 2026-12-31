@@ -1452,31 +1452,76 @@ eval "$(oh-my-posh --init --shell bash --config /root/.cache/oh-my-posh/themes/{
 
 ## LaTeX
 
-The instructions below are based on the following links:
+This section covers installing/upgrading a clean, user-level **TeX Live 2026**.
 
-- <https://tug.org/texlive/quickinstall.html>
-- <https://tex.stackexchange.com/questions/454191/installing-texlive-without-root-permissions-from-the-source-files>
-- <https://tex.stackexchange.com/questions/137428/tlmgr-cannot-setup-tlpdb>
+1. First, **check for multiple TeX Live installations.** WSL environments often have two separate versions installed: one via the system package manager (`apt`) and one installed manually via the official TeX Users Group (TUG) script. Run these commands to inspect your setup:
 
-1. Run the following in shell:
+   - Check all `tex` and `tlmgr` binaries in your PATH:: `which -a tex tlmgr`
+   - Check for manual TUG installation directories: `ls -la /usr/local/texlive/`
+   - Check for distro `apt` packages: `dpkg -l | grep -i texlive`
+
+2. Before installing 2026, save a clean list of every package currently installed:
+
+    ```bash
+    tlmgr list --only-installed | awk '{print $2}' | sed 's/://' > ~/texlive-packages.txt
+    ```
+
+3. If `/usr/bin/tex` shows up alongside `/usr/local/texlive/2025/...`, you have both an `apt` install and a native TUG install. Run this one-time cleanup to purge your old Ubuntu-managed TeX Live packages so they do not conflict with your new user-level binaries:
+
+    ```bash
+    sudo apt purge -y "texlive*"
+    sudo apt autoremove -y
+    ```
+
+4. Download and run the installer:
 
     ```bash
     cd /tmp
-    wget https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz
+    curl -L -o install-tl-unx.tar.gz <https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz>
     zcat < install-tl-unx.tar.gz | tar xf -
-    cd install-tl-20250524/ # change to appropriate directory name
-    perl ./install-tl --paper=letter --scheme=small
+    cd install-tl-2026* # change to appropriate directory name
+    perl ./install-tl --scheme=small --texdir="$HOME/texlive/2026" --no-interaction
     ```
 
-2. This will bring up a menu in shell. Choose option **D** to specify your user directory. Then return to the main options with **R** and subsequently choose **I** to install.
-3. If you get an error `cannot setup TLPDB in /home/...`, execute `tlmgr init-usertree` to initialize user tree .
-4. Add `~/texlive/2025/texmf-dist/doc/man` to **MANPATH**.
-5. Add `~/texlive/2025/texmf-dist/doc/info` to **INFOPATH**.
-6. Add `~/texlive/2025/bin/x86_64-linux` to your **PATH** for current and future sessions.
-7. Install font using user-mode: `tlmgr --usermode install courier`
-8. Install `chtex`: `sudo apt install chktex`
-9. Run `sudo apt install latexmk` to install `latexmk`.
-10. To edit LaTex files using `vimtex` plugin in neovim, the following are needed:
+5. Update `PATH` and other variables in `~/.bashrc` to point to 2026:
+
+    ```bash
+    TEX_HOME=/home/ajay/texlive/2026
+    export PATH=$TEX_HOME/bin/x86_64-linux:$PATH
+    export MANPATH=$TEX_HOME/texmf-dist/doc/man:$MANPATH
+    export INFOPATH=$TEX_HOME/texmf-dist/doc/info:$INFOPATH
+    ```
+
+6. Verify install is OK:
+
+    ```bash
+    source ~/.bashrc
+    
+    which tlmgr
+    tlmgr --version
+    ```
+
+7. Install your old packages into 2026:
+
+    ```bash
+    xargs tlmgr install < ~/texlive-packages.txt
+    ```
+
+8. Once you verify your .tex documents compile properly with 2026, clean up old directory and unneeded files:
+
+    ```bash
+    sudo rm -rf /usr/local/texlive/2025
+    rm -rf ~/texlive/2025
+    rm ~/texlive-packages.txt
+    cd && rm -rf /tmp/install-tl-2026*
+    ```
+
+### Extras
+
+1. Install font using user-mode: `tlmgr --usermode install courier`
+2. Install `chtex`: `sudo apt install chktex`
+3. Run `sudo apt install latexmk` to install `latexmk`.
+4. To edit LaTex files using `vimtex` plugin in neovim, the following are needed:
     - `sudo apt install zathura zathura-ps`.
     - `uv tool install neovim-remote`
     - `sudo apt-get install xdotool`
@@ -1497,21 +1542,7 @@ The instructions below are based on the following links:
     - If you get an error about D-Bus (`error: Got no usable data from SyncTeX or D-Bus failed in some way.`), try the steps listed [here](https://github.com/microsoft/WSL/issues/7915#issuecomment-2452400161
     ).
 
-11. Installing and updating packages: see [here](https://tug.org/texlive/doc/tlmgr.html#EXAMPLES).
-
-12. To upgrade from TeX Live 2024 to 2025, [follow these instructions](https://tug.org/texlive/upgrade.html). If you want to remove the previous installation:
-    1. Run `~/texlive/2024/bin/x86_64-linux/tlmgr uninstall`.
-    2. This does not remove all the files so you will have to manually delete `~/texlive/2024`.
-
-> [!NOTE]
-> You can edit `/etc/profile` to set necessary environment variables:
->
-> ```bash
-> TEX_HOME=/home/ajay/texlive/2025
-> export PATH=$TEX_HOME/bin/x86_64-linux:/home/ajay/.cargo/bin:$PATH
-> export MANPATH=$TEX_HOME/texmf-dist/doc/man:$MANPATH
-> export INFOPATH=$TEX_HOME/texmf-dist/doc/info:$INFOPATH
-> ```
+5. Installing and updating packages: see [here](https://tug.org/texlive/doc/tlmgr.html#EXAMPLES).
 
 ### tectonic
 
